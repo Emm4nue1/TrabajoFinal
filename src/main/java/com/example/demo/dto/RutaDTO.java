@@ -14,7 +14,6 @@ public class RutaDTO {
     private LocalDate fecha;
     private VehiculoDTO vehiculo;
     private List<EnvioDTO> envios;
-
     private Integer cantidadEnvios;
     private Double pesoTotalCargado;
     private Double volumenTotalCargado;

@@ -16,8 +16,9 @@ public class HistorialEstadoEnvioMapper {
         HistorialEstadoEnvioDTO historialEstadoEnvioDTO = new HistorialEstadoEnvioDTO();
         historialEstadoEnvioDTO.setId(historialEstadoEnvio.getId());
         historialEstadoEnvioDTO.setEnvio(EnvioMapper.toDto(historialEstadoEnvio.getEnvio()));
-        historialEstadoEnvioDTO.setEstadoAnterior(historialEstadoEnvio.getEstadoAnterior().getNombreEstado());
-        historialEstadoEnvioDTO.setEstadoNuevo(historialEstadoEnvio.getEstadoNuevo().getNombreEstado());
+        if(historialEstadoEnvio.getEstadoAnterior() != null)
+            historialEstadoEnvioDTO.setEstadoAnterior(historialEstadoEnvio.getEstadoAnterior());
+        historialEstadoEnvioDTO.setEstadoNuevo(historialEstadoEnvio.getEstadoNuevo());
         historialEstadoEnvioDTO.setFecha(historialEstadoEnvio.getFecha().toString());
         return historialEstadoEnvioDTO;
     }
@@ -27,9 +28,14 @@ public class HistorialEstadoEnvioMapper {
         HistorialEstadoEnvio historialEstadoEnvio = new HistorialEstadoEnvio();
         historialEstadoEnvio.setId(historialEstadoEnvioDTO.getId());
         historialEstadoEnvio.setEnvio(EnvioMapper.toEntity(historialEstadoEnvioDTO.getEnvio()));
-        historialEstadoEnvio.setEstadoAnterior(Utils.crearEstadoDesdeNombre(historialEstadoEnvioDTO.getEstadoAnterior()));
-        historialEstadoEnvio.setEstadoNuevo(Utils.crearEstadoDesdeNombre(historialEstadoEnvioDTO.getEstadoNuevo()));
-        historialEstadoEnvio.setFecha(LocalDateTime.parse(historialEstadoEnvioDTO.getFecha()));
+        if(historialEstadoEnvioDTO.getEstadoAnterior() != null)
+            historialEstadoEnvio.setEstadoAnterior(historialEstadoEnvioDTO.getEstadoAnterior());
+        historialEstadoEnvio.setEstadoNuevo(historialEstadoEnvioDTO.getEstadoNuevo());
+        if (historialEstadoEnvioDTO.getFecha() != null) {
+            historialEstadoEnvio.setFecha(LocalDateTime.parse(historialEstadoEnvioDTO.getFecha()));
+        } else {
+            historialEstadoEnvio.setFecha(LocalDateTime.now());
+        }
         return historialEstadoEnvio;
     }
 

@@ -2,8 +2,7 @@ package com.example.demo.mapper;
 import com.example.demo.dto.EnvioDTO;
 import com.example.demo.dto.PaqueteDTO;
 import com.example.demo.model.Envio;
-import com.example.demo.model.enviostate.*;
-import com.example.demo.model.paquete.Paquete;
+import com.example.demo.model.Paquete;
 import com.example.demo.util.Utils;
 
 import java.util.ArrayList;
@@ -21,6 +20,7 @@ public class EnvioMapper {
         dto.setDireccionEntrega(envio.getDireccionEntrega());
         dto.setEstadoEnvio(envio.getEstadoEnvio().getNombreEstado());
         dto.setComprobanteEntrega(envio.getComprobanteEntrega());
+        dto.setCodPostal(envio.getCodPostal());
         if (envio.getPaquetes() != null) {
             List<PaqueteDTO> paquetesDTO = new ArrayList<>();
             for (Paquete p : envio.getPaquetes()) {
@@ -41,6 +41,7 @@ public class EnvioMapper {
         envio.setDireccionEntrega(dto.getDireccionEntrega());
         envio.setEstadoEnvio(Utils.crearEstadoDesdeNombre(dto.getEstadoEnvio()));
         envio.setComprobanteEntrega(dto.isComprobanteEntrega());
+        envio.setCodPostal(dto.getCodPostal());
         if (dto.getPaquetes() != null) {
             List<Paquete> paquetes = new ArrayList<>();
             for (PaqueteDTO pDto : dto.getPaquetes()) {

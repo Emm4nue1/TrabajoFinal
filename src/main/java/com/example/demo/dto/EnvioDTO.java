@@ -13,6 +13,7 @@ public class EnvioDTO {
     private ClienteDTO destinatario;
     private String direccionEntrega;
     private String estadoEnvio;
+    private String codPostal;
     private boolean comprobanteEntrega;
     private List<PaqueteDTO> paquetes;
 }
