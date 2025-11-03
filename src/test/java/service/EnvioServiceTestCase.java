@@ -37,7 +37,7 @@ public class EnvioServiceTestCase {
     private PaqueteService paqueteService;
 
     PaqueteDTO paqueteDTO1, paqueteDTO2;
-    EnvioDTO envioDto;
+    EnvioDTO envioDto, envioDto2;
     ClienteDTO clienteDTO1, clienteDTO2;
     List<PaqueteDTO> paquetes;
 
@@ -52,7 +52,6 @@ public class EnvioServiceTestCase {
                 nivelFragilidad("ALTA").seguroAdicional(false).tipo("PF").build();
         paquetes=new ArrayList<>();
         paquetes.add(paqueteDTO1);
-        paquetes.add(paqueteDTO2);
         clienteDTO1 = ClienteDTO.builder()
                 .nombre("Juan")
                 .apellido("Perez")
@@ -91,73 +90,128 @@ public class EnvioServiceTestCase {
                 build();
         assertNotNull(envioService.crearEnvio(envioDto));
     }
+    @Transactional
+    @Test
+    public void testListarEnvios(){
+        envioDto = EnvioDTO.builder().
+                remitente(clienteDTO1).
+                destinatario(clienteDTO2).
+                direccionEntrega("Rio Blanco").
+                comprobanteEntrega(true).
+                paquetes(paquetes).
+                codPostal("codPostal").
+                build();
+        assertNotNull(envioService.crearEnvio(envioDto));
+        List<PaqueteDTO> listaAux = new ArrayList<>();
+        listaAux.add(paqueteDTO2);
+        envioDto2 = EnvioDTO.builder().
+                remitente(clienteDTO2).
+                destinatario(clienteDTO1).
+                direccionEntrega("Palpala").
+                comprobanteEntrega(true).
+                paquetes(listaAux).
+                codPostal("codPostal2").
+                build();
+        assertNotNull(envioService.crearEnvio(envioDto2));
+        assertEquals(2,envioService.listarEnvio().size());
+    }
+    @Transactional
+    @Test
+    public void testListarEnviosPorRemitente(){
+        envioDto = EnvioDTO.builder().
+                remitente(clienteDTO1).
+                destinatario(clienteDTO2).
+                direccionEntrega("Rio Blanco").
+                comprobanteEntrega(true).
+                paquetes(paquetes).
+                codPostal("codPostal").
+                build();
+        assertNotNull(envioService.crearEnvio(envioDto));
 
-//    @Test
-//    public void testListarEnvios(){
-//        //cargamos el cliente 1 y 2
-//        clienteService.crearCliente(clienteDTO1);
-//        clienteService.crearCliente(clienteDTO2);
-//        //generamos envio 1 y lo cargamos
-//        List<PaqueteDTO> lista1 = new ArrayList<>();
-//        lista1.add(paqueteDTO1);
-//        envioDto = EnvioDTO.builder().remitente(clienteDTO1).destinatario(clienteDTO2).direccionEntrega("Rio Blanco").
-//                estadoEnvio(null).comprobanteEntrega(true).paquetes(lista1).build();
-//        assertNotNull(envioService.crearEnvio(envioDto));
-//        //generamos envio 2 y lo cargamos
-//        List<PaqueteDTO> lista2 = new ArrayList<>();
-//        lista2.add(paqueteDTO2);
-//        envioDto2 = EnvioDTO.builder().remitente(clienteDTO2).destinatario(clienteDTO1).direccionEntrega("Gorriti").
-//                estadoEnvio(null).comprobanteEntrega(true).paquetes(lista2).build();
-//        assertNotNull(envioService.crearEnvio(envioDto2));
-//        //asserts
-//        assertEquals(2,envioService.listarEnvio().size());
-//    }
-//    @Test
-//    public void testListarEnviosPorRemitente(){
-//        //generamos envio 1 y lo cargamos
-//        List<PaqueteDTO> lista1 = new ArrayList<>();
-//        lista1.add(paqueteDTO1);
-//        envioDto = EnvioDTO.builder().remitente("persona1").destinatario("persona3").direccionEntrega("Rio Blanco").
-//                estadoEnvio("GENERADO").comprobanteEntrega(true).paquetes(lista1).build();
-//        assertNotNull(envioService.crearEnvio(envioDto));
-//        //generamos envio 2 y lo cargamos
-//        List<PaqueteDTO> lista2 = new ArrayList<>();
-//        lista2.add(paqueteDTO2);
-//        envioDto2 = EnvioDTO.builder().remitente("persona1").destinatario("persona4").direccionEntrega("Gorriti").
-//                estadoEnvio("ENTREGADO").comprobanteEntrega(false).paquetes(lista2).build();
-//        envioService.crearEnvio(envioDto2);
-//        assertEquals(2,envioService.listarPorRemitente("persona1").size());
-//    }
-//    @Test
-//    public void testListarEnviosPorDestinatario(){
-//        //generamos envio 1 y lo cargamos
-//        List<PaqueteDTO> lista1 = new ArrayList<>();
-//        lista1.add(paqueteDTO1);
-//        envioDto = EnvioDTO.builder().remitente("persona1").destinatario("persona4").direccionEntrega("Rio Blanco").
-//                estadoEnvio("GENERADO").comprobanteEntrega(true).paquetes(lista1).build();
-//        assertNotNull(envioService.crearEnvio(envioDto));
-//        //generamos envio 2 y lo cargamos
-//        List<PaqueteDTO> lista2 = new ArrayList<>();
-//        lista2.add(paqueteDTO2);
-//        envioDto2 = EnvioDTO.builder().remitente("persona2").destinatario("persona4").direccionEntrega("Gorriti").
-//                estadoEnvio("ENTREGADO").comprobanteEntrega(false).paquetes(lista2).build();
-//        envioService.crearEnvio(envioDto2);
-//        assertEquals(2,envioService.listarPorDestinatario("persona4").size());
-//    }
-//    @Test
-//    public void testListarEnviosPorEstado(){
-//        //generamos envio 1 y lo cargamos
-//        List<PaqueteDTO> lista1 = new ArrayList<>();
-//        lista1.add(paqueteDTO1);
-//        envioDto = EnvioDTO.builder().remitente("persona1").destinatario("persona3").direccionEntrega("Rio Blanco").
-//                estadoEnvio("GENERADO").comprobanteEntrega(true).paquetes(lista1).build();
-//        assertNotNull(envioService.crearEnvio(envioDto));
-//        //generamos envio 2 y lo cargamos
-//        List<PaqueteDTO> lista2 = new ArrayList<>();
-//        lista2.add(paqueteDTO2);
-//        envioDto2 = EnvioDTO.builder().remitente("persona2").destinatario("persona4").direccionEntrega("Gorriti").
-//                estadoEnvio("GENERADO").comprobanteEntrega(false).paquetes(lista2).build();
-//        envioService.crearEnvio(envioDto2);
-//        assertEquals(2,envioService.listarPorEstado("GENERADO").size());
-//    }
+        //creamos un nuevo cliente
+        ClienteDTO clienteDTO3 = ClienteDTO.builder()
+                .nombre("Esteban")
+                .apellido("Tactaca")
+                .dni("42931231")
+                .email("persona3@gmail.com")
+                .calle("Av. Libertad")
+                .numCasa(231L)
+                .codPostal("codPostal3")
+                .build();
+        clienteDTO3=clienteService.crearCliente(clienteDTO3);
+        List<PaqueteDTO> listaAux = new ArrayList<>();
+        listaAux.add(paqueteDTO2);
+
+        envioDto2 = EnvioDTO.builder().
+                remitente(clienteDTO1).
+                destinatario(clienteDTO3).
+                direccionEntrega("Palpala").
+                comprobanteEntrega(true).
+                paquetes(listaAux).
+                codPostal("codPostal2").
+                build();
+        assertNotNull(envioService.crearEnvio(envioDto2));
+        assertEquals(2,envioService.listarPorRemitente(clienteDTO1).size());
+    }
+    @Test
+    public void testListarEnviosPorDestinatario(){
+        envioDto = EnvioDTO.builder().
+                remitente(clienteDTO1).
+                destinatario(clienteDTO2).
+                direccionEntrega("Rio Blanco").
+                comprobanteEntrega(true).
+                paquetes(paquetes).
+                codPostal("codPostal").
+                build();
+        assertNotNull(envioService.crearEnvio(envioDto));
+
+        //creamos un nuevo cliente
+        ClienteDTO clienteDTO3 = ClienteDTO.builder()
+                .nombre("Esteban")
+                .apellido("Tactaca")
+                .dni("42931231")
+                .email("persona3@gmail.com")
+                .calle("Av. Libertad")
+                .numCasa(231L)
+                .codPostal("codPostal3")
+                .build();
+        clienteDTO3=clienteService.crearCliente(clienteDTO3);
+        List<PaqueteDTO> listaAux = new ArrayList<>();
+        listaAux.add(paqueteDTO2);
+
+        envioDto2 = EnvioDTO.builder().
+                remitente(clienteDTO3).
+                destinatario(clienteDTO2).
+                direccionEntrega("Palpala").
+                comprobanteEntrega(true).
+                paquetes(listaAux).
+                codPostal("codPostal2").
+                build();
+        assertNotNull(envioService.crearEnvio(envioDto2));
+        assertEquals(2,envioService.listarPorDestinatario(clienteDTO2).size());
+    }
+    @Test
+    public void testListarEnviosPorEstado(){
+        envioDto = EnvioDTO.builder().
+                remitente(clienteDTO1).
+                destinatario(clienteDTO2).
+                direccionEntrega("Rio Blanco").
+                comprobanteEntrega(true).
+                paquetes(paquetes).
+                codPostal("codPostal").
+                build();
+        assertNotNull(envioService.crearEnvio(envioDto));
+        List<PaqueteDTO> listaAux = new ArrayList<>();
+        listaAux.add(paqueteDTO2);
+        envioDto2 = EnvioDTO.builder().
+                remitente(clienteDTO2).
+                destinatario(clienteDTO1).
+                direccionEntrega("Palpala").
+                comprobanteEntrega(true).
+                paquetes(listaAux).
+                codPostal("codPostal2").
+                build();
+        assertNotNull(envioService.crearEnvio(envioDto2));
+        assertEquals(2,envioService.listarPorEstado("Generado").size());
+    }
 }

@@ -105,11 +105,11 @@ public class EnvioService {
 
     @Transactional
     public List<EnvioDTO> listarPorEstado(String estado){
-        EnvioEstado estadoAux = Utils.crearEstadoDesdeNombre(estado);
-        List<Envio> envios = envioRepository.findByEstadoEnvio(estadoAux);
+        List<Envio> envios = envioRepository.findAll();
         List<EnvioDTO> listaEnvioDTO= new ArrayList<>();
         for (Envio envio : envios) {
-            listaEnvioDTO.add(EnvioMapper.toDto(envio));
+            if(Utils.obtenerNombreDesdeEstado(envio.getEstadoEnvio()).equalsIgnoreCase(estado))
+                listaEnvioDTO.add(EnvioMapper.toDto(envio));
         }
         return listaEnvioDTO;
     }
