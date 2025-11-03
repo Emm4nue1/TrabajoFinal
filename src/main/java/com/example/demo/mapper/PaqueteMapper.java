@@ -2,9 +2,9 @@ package com.example.demo.mapper;
 
 import com.example.demo.dto.PaqueteDTO;
 import com.example.demo.model.enums.NivelFragilidad;
-import com.example.demo.model.paquete.Paquete;
-import com.example.demo.model.paquete.PaqueteFragil;
-import com.example.demo.model.paquete.PaqueteRefrigerado;
+import com.example.demo.model.Paquete;
+import com.example.demo.model.PaqueteFragil;
+import com.example.demo.model.PaqueteRefrigerado;
 
 public class PaqueteMapper {
 

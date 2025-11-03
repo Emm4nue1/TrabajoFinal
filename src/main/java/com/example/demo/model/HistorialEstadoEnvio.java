@@ -27,23 +27,16 @@ public class HistorialEstadoEnvio {
     @JoinColumn(name = "envio_id", nullable = false)
     private Envio envio;
 
-    @Embedded
-    @AttributeOverrides({
-            @AttributeOverride(name = "nombreEstado", column = @Column(name = "estado_anterior_nombre"))
-    })
-    private EnvioEstado estadoAnterior;
+    @Column(name="estado_anterior")
+    private String estadoAnterior;
 
-    @Embedded
-    @AttributeOverrides({
-            @AttributeOverride(name = "nombreEstado", column = @Column(name = "estado_actual_nombre"))
-    })
-    private EnvioEstado estadoNuevo;
+    @Column(name="estado_nuevo", nullable=false)
+    private String estadoNuevo;
 
     @PastOrPresent
     @Column(nullable = false)
     private LocalDateTime fecha;
 
-    @NotBlank
-    @Column(nullable = false, length = 50)
+    @Column(nullable = true, length = 50)
     private String observacion;
 }

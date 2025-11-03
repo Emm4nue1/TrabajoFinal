@@ -6,23 +6,20 @@ import lombok.NoArgsConstructor;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class Utils {
-    public static EnvioEstado crearEstadoDesdeNombre(String nombre){
-        if (nombre == null)
-            throw new IllegalArgumentException("El nombre del estado no puede ser nulo");
-        if(nombre.equalsIgnoreCase("Generado"))
-            return new Generado();
-        else if (nombre.equalsIgnoreCase("EnAlmacen"))
+    public static EnvioEstado crearEstadoDesdeNombre(String nombre) {
+        if (nombre == null || nombre.isBlank() || nombre.isEmpty())
+        return null;
+        if (nombre.equalsIgnoreCase("EnAlmacen"))
             return new EnAlmacen();
-        else if (nombre.equalsIgnoreCase("Cancelado"))
-            return new Cancelado();
-        else if (nombre.equalsIgnoreCase("Devuelto"))
-            return new Devuelto();
         else if (nombre.equalsIgnoreCase("EnRuta"))
             return new EnRuta();
         else if (nombre.equalsIgnoreCase("Entregado"))
             return new Entregado();
+        else if (nombre.equalsIgnoreCase("Generado"))
+            return new Generado();
+
         else
-            throw new NullPointerException("Nombre invalido de conversion: " + nombre);
+            throw new IllegalArgumentException("nombre invalido de conversión: " + nombre);
     }
     public static String obtenerNombreDesdeEstado(EnvioEstado estado) {
         if (estado == null)

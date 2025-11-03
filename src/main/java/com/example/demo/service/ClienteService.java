@@ -33,6 +33,9 @@ public class ClienteService {
         }
         return clientesDTO;
     }
+    public void limpiar() {
+        clienteRepository.deleteAll();
+    }
 
     private void validacionCrearCliente(ClienteDTO clienteDTO){
         clienteRepository.findByDni(clienteDTO.getDni()).ifPresent(cliente -> {

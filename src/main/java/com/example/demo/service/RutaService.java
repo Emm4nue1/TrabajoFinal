@@ -1,12 +1,18 @@
 package com.example.demo.service;
+import com.example.demo.dto.EnvioDTO;
+import com.example.demo.dto.HistorialEstadoEnvioDTO;
 import com.example.demo.dto.RutaDTO;
+import com.example.demo.mapper.EnvioMapper;
+import com.example.demo.model.enviostate.EnAlmacen;
+import com.example.demo.model.enviostate.EnRuta;
+import com.example.demo.repository.HistorialEstadoEnvioRepository;
 import jakarta.transaction.Transactional;
 import com.example.demo.mapper.RutaMapper;
 import com.example.demo.model.Envio;
 import com.example.demo.model.Ruta;
 import com.example.demo.model.Vehiculo;
-import com.example.demo.model.paquete.Paquete;
-import com.example.demo.model.paquete.PaqueteRefrigerado;
+import com.example.demo.model.Paquete;
+import com.example.demo.model.PaqueteRefrigerado;
 import org.springframework.stereotype.Service;
 import com.example.demo.repository.EnvioRepository;
 import com.example.demo.repository.RutaRepository;
@@ -21,11 +27,15 @@ public class RutaService {
     private final RutaRepository rutaRepository;
     private final VehiculoRepository vehiculoRepository;
     private final EnvioRepository envioRepository;
+    private final HistorialEstadoEnvioRepository historialEstadoEnvioRepository;
+    private final HistorialEstadoEnvioService historialEstadoEnvioService;
 
-    public RutaService(RutaRepository rutaRepository, VehiculoRepository vehiculoRepository, EnvioRepository envioRepository) {
+    public RutaService(RutaRepository rutaRepository, VehiculoRepository vehiculoRepository, EnvioRepository envioRepository, HistorialEstadoEnvioRepository historialEstadoEnvioRepository, HistorialEstadoEnvioService historialEstadoEnvioService) {
         this.rutaRepository = rutaRepository;
         this.vehiculoRepository = vehiculoRepository;
         this.envioRepository = envioRepository;
+        this.historialEstadoEnvioRepository = historialEstadoEnvioRepository;
+        this.historialEstadoEnvioService = historialEstadoEnvioService;
     }
 
     @Transactional
@@ -35,7 +45,7 @@ public class RutaService {
         rutaRepository.findByVehiculoAndFecha(vehiculo, rutaDTO.getFecha()).ifPresent(r -> {
             throw new IllegalStateException("El vehículo ya tiene una ruta asignada para la fecha: " + rutaDTO.getFecha());
         });
-
+        cambioEstadoEnvioEnAlmacen(rutaDTO);
         // Crear la ruta
         Ruta ruta = new Ruta();
         ruta.setFecha(rutaDTO.getFecha());
@@ -45,6 +55,45 @@ public class RutaService {
         ruta = rutaRepository.save(ruta);
         return RutaMapper.toDTO(ruta);
     }
+    @Transactional
+    public void cambioEstadoEnvioEnAlmacen(RutaDTO rutaDTO) {
+        for (EnvioDTO envioDTO : rutaDTO.getEnvios()) {
+            Envio envio = envioRepository.findById(envioDTO.getId())
+                    .orElseThrow(() -> new IllegalArgumentException("Envío no encontrado"));
+
+            String estadoAnterior = envio.getEstadoEnvio().toString();
+            envio.cambiarEstado(new EnAlmacen());
+            envioRepository.save(envio);
+
+            HistorialEstadoEnvioDTO historial = new HistorialEstadoEnvioDTO();
+            historial.setEnvio(EnvioMapper.toDto(envio));
+            historial.setEstadoAnterior(estadoAnterior);
+            historial.setEstadoNuevo(envio.getEstadoEnvio().toString());
+
+            historialEstadoEnvioService.crearHistorialEstadoEnvio(historial);
+        }
+    }
+
+
+    @Transactional
+    public void cambioEstadoEnvioEnRuta(RutaDTO rutaDTO) {
+        for (EnvioDTO envioDTO : rutaDTO.getEnvios()) {
+            Envio envio = envioRepository.findById(envioDTO.getId())
+                    .orElseThrow(() -> new IllegalArgumentException("Envío no encontrado"));
+
+            String estadoAnterior = envio.getEstadoEnvio().toString();
+            envio.cambiarEstado(new EnRuta());
+            envioRepository.save(envio);
+
+            HistorialEstadoEnvioDTO historial = new HistorialEstadoEnvioDTO();
+            historial.setEnvio(EnvioMapper.toDto(envio));
+            historial.setEstadoAnterior(estadoAnterior);
+            historial.setEstadoNuevo(envio.getEstadoEnvio().toString());
+
+            historialEstadoEnvioService.crearHistorialEstadoEnvio(historial);
+        }
+    }
+
 
     @Transactional
     public RutaDTO agregarEnvio(Long rutaId, Long envioId) {

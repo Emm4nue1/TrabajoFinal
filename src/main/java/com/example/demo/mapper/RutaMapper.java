@@ -3,7 +3,7 @@ import com.example.demo.dto.EnvioDTO;
 import com.example.demo.dto.RutaDTO;
 import com.example.demo.model.Envio;
 import com.example.demo.model.Ruta;
-import com.example.demo.model.paquete.Paquete;
+import com.example.demo.model.Paquete;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;

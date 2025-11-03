@@ -3,9 +3,9 @@ package com.example.demo.service;
 import com.example.demo.dto.PaqueteDTO;
 import jakarta.transaction.Transactional;
 import com.example.demo.mapper.PaqueteMapper;
-import com.example.demo.model.paquete.Paquete;
-import com.example.demo.model.paquete.PaqueteFragil;
-import com.example.demo.model.paquete.PaqueteRefrigerado;
+import com.example.demo.model.Paquete;
+import com.example.demo.model.PaqueteFragil;
+import com.example.demo.model.PaqueteRefrigerado;
 import org.springframework.stereotype.Service;
 import com.example.demo.repository.PaqueteRepository;
 

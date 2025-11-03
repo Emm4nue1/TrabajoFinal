@@ -4,7 +4,6 @@ import com.example.demo.model.enviostate.EnvioEstado;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
-import com.example.demo.model.paquete.Paquete;
 
 import java.util.List;
 @Entity
@@ -48,7 +47,6 @@ public class Envio {
 
     public void cambiarEstado(EnvioEstado estado) {
         estado.procesar(this);
-        this.estadoEnvio = estado;
-
+        setEstadoEnvio(estado);
     }
 }

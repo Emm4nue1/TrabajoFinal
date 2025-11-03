@@ -1,4 +1,4 @@
-package com.example.demo.model.paquete;
+package com.example.demo.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.PositiveOrZero;
@@ -19,7 +19,7 @@ import java.io.Serializable;
 @SuperBuilder
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name="type")
-public class Paquete implements Serializable {
+public abstract class Paquete implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
