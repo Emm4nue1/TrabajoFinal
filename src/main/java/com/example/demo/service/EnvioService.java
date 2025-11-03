@@ -7,9 +7,7 @@ import com.example.demo.dto.PaqueteDTO;
 import com.example.demo.mapper.ClienteMapper;
 import com.example.demo.model.Cliente;
 import com.example.demo.model.HistorialEstadoEnvio;
-import com.example.demo.model.enviostate.Cancelado;
-import com.example.demo.model.enviostate.EnvioEstado;
-import com.example.demo.model.enviostate.Generado;
+import com.example.demo.model.enviostate.*;
 import com.example.demo.util.Utils;
 import jakarta.transaction.Transactional;
 import com.example.demo.mapper.EnvioMapper;
@@ -125,6 +123,35 @@ public class EnvioService {
         historialEstadoEnvio.setEnvio(EnvioMapper.toDto(envio));
         historialEstadoEnvio.setEstadoAnterior(estadoAnterior);
         historialEstadoEnvio.setEstadoNuevo("CANCELADO");
+        historialEstadoEnvioService.crearHistorialEstadoEnvio(historialEstadoEnvio);
+        envioRepository.save(envio);
+        return EnvioMapper.toDto(envio);
+    }
+    @Transactional
+    public EnvioDTO devolverEnvio(EnvioDTO envioDTO){
+        Envio envio = envioRepository.findById(envioDTO.getId()).orElseThrow(() -> new IllegalStateException("Envio no encontrado"));
+        String estadoAnterior = Utils.obtenerNombreDesdeEstado(envio.getEstadoEnvio());
+        envio.cambiarEstado(new Devuelto());
+        HistorialEstadoEnvioDTO historialEstadoEnvio = new HistorialEstadoEnvioDTO();
+        historialEstadoEnvio.setEnvio(EnvioMapper.toDto(envio));
+        historialEstadoEnvio.setEstadoAnterior(estadoAnterior);
+        historialEstadoEnvio.setEstadoNuevo("DEVUELTO");
+        historialEstadoEnvioService.crearHistorialEstadoEnvio(historialEstadoEnvio);
+        envioRepository.save(envio);
+        return EnvioMapper.toDto(envio);
+    }
+
+    @Transactional
+    public EnvioDTO entregarEnvio(EnvioDTO envioDTO){
+        Envio envio = envioRepository.findById(envioDTO.getId()).orElseThrow(() -> new IllegalStateException("Envio no encontrado"));
+        if(envio.getComprobanteEntrega() == null || envio.getComprobanteEntrega()==false)
+            throw new IllegalStateException("Debe tener un comprobante de entrega para entregarle el envio");
+        String estadoAnterior = Utils.obtenerNombreDesdeEstado(envio.getEstadoEnvio());
+        envio.cambiarEstado(new Entregado());
+        HistorialEstadoEnvioDTO historialEstadoEnvio = new HistorialEstadoEnvioDTO();
+        historialEstadoEnvio.setEnvio(EnvioMapper.toDto(envio));
+        historialEstadoEnvio.setEstadoAnterior(estadoAnterior);
+        historialEstadoEnvio.setEstadoNuevo("ENTREGADO");
         historialEstadoEnvioService.crearHistorialEstadoEnvio(historialEstadoEnvio);
         envioRepository.save(envio);
         return EnvioMapper.toDto(envio);
