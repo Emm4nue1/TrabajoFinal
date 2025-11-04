@@ -21,4 +21,7 @@ public class HistorialEstadoEnvioDTO {
     private String estadoAnterior;
     private String estadoNuevo;
     private String fecha;
+
+    //agregado
+    private String observacion;
 }

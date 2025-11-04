@@ -23,7 +23,9 @@ public class HistorialEstadoEnvio {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne
+    //@OneToOne
+    //MUCHOS historiales → UN envío
+    @ManyToOne
     @JoinColumn(name = "envio_id", nullable = false)
     private Envio envio;
 
@@ -37,6 +39,7 @@ public class HistorialEstadoEnvio {
     @Column(nullable = false)
     private LocalDateTime fecha;
 
-    @Column(nullable = true, length = 50)
+    //aumento de tamaño
+    @Column(nullable = true, length = 255)
     private String observacion;
 }

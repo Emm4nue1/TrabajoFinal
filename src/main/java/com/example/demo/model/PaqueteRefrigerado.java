@@ -18,15 +18,15 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 public class PaqueteRefrigerado extends Paquete {
 
-    @PositiveOrZero
+    //@PositiveOrZero
     @Column(nullable = true)
     private Double temperaturaObjetivo;
 
-    @PositiveOrZero
+    //@PositiveOrZero
     @Column(nullable = true)
     private Double rangoMinimo;
 
-    @PositiveOrZero
+    //@PositiveOrZero
     @Column(nullable = true)
     private Double rangoMaximo;
 
