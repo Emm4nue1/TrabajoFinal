@@ -1,5 +1,4 @@
 package com.example.demo.util;
-
 import com.example.demo.model.enviostate.*;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
